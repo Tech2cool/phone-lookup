@@ -29,7 +29,7 @@ export default function PhoneLookup() {
     setError(null)
 
     try {
-      let url =`https://api.event.knocknok.co/api/exhibitor/visitors?eventId=3570b053-d910-4b5a-a963-2432288384eb&contactNumber=9969771245`;
+      let url =`https://api.event.knocknok.co/api/exhibitor/visitors?eventId=3570b053-d910-4b5a-a963-2432288384eb&contactNumber=${phoneNumber}`;
       const response = await fetch(url, {
         method: 'GET',
         headers: { 'Content-Type': 'application/json' },
@@ -190,6 +190,7 @@ export default function PhoneLookup() {
               <p className="text-sm text-green-700 font-medium">✓ Submitted successfully!</p>
             </div>
           )}
+          {error && <><p>${error ?? ""}</p></>}
     </div>
   )
 }
